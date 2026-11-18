@@ -1,0 +1,18 @@
+FIXED IMPLEMENTATION
+Exercise: grading-role
+Executed: 2026-11-15T19:43:16.362487+00:00
+Exit code: 0
+Tests: ["tests/authorization/test_functions.py::test_students_cannot_grade_even_when_ids_change[existing-alice]", "tests/authorization/test_functions.py::test_assigned_instructor_can_grade_without_editing_content[instructor_a-501-0]"]
+Authentication and CSRF values are redacted; only synthetic records follow.
+
+LAB_REQUEST {"body": {"feedback": "Unauthorized grading", "grade": 100}, "headers": {"Cookie": "[REDACTED]", "X-CSRF-Token": "[REDACTED]"}, "method": "PATCH", "path": "/api/submissions/501/grade"}
+LAB_RESPONSE {"body": {"detail": "Forbidden action."}, "status": 403}
+LAB_DATABASE [{"assignment_id": 1001, "content": "alice original", "feedback": "alice existing feedback", "grade": null, "id": 501, "student_id": 11}, {"assignment_id": 1001, "content": "bob original", "feedback": "bob existing feedback", "grade": null, "id": 502, "student_id": 22}, {"assignment_id": 2001, "content": "charlie original", "feedback": "charlie existing feedback", "grade": null, "id": 503, "student_id": 33}]
+.LAB_REQUEST {"body": null, "headers": {"Cookie": "[REDACTED]"}, "method": "GET", "path": "/api/submissions/501"}
+LAB_RESPONSE {"body": {"assignment_id": 1001, "content": "alice original", "feedback": "alice existing feedback", "grade": null, "id": 501, "student_id": 11}, "status": 200}
+LAB_DATABASE [{"assignment_id": 1001, "content": "alice original", "feedback": "alice existing feedback", "grade": null, "id": 501, "student_id": 11}, {"assignment_id": 1001, "content": "bob original", "feedback": "bob existing feedback", "grade": null, "id": 502, "student_id": 22}, {"assignment_id": 2001, "content": "charlie original", "feedback": "charlie existing feedback", "grade": null, "id": 503, "student_id": 33}]
+LAB_REQUEST {"body": {"feedback": "Authorized feedback", "grade": 0}, "headers": {"Cookie": "[REDACTED]", "X-CSRF-Token": "[REDACTED]"}, "method": "PATCH", "path": "/api/submissions/501/grade"}
+LAB_RESPONSE {"body": {"assignment_id": 1001, "content": "alice original", "feedback": "Authorized feedback", "grade": 0, "id": 501, "student_id": 11}, "status": 200}
+LAB_DATABASE [{"assignment_id": 1001, "content": "alice original", "feedback": "Authorized feedback", "grade": 0, "id": 501, "student_id": 11}, {"assignment_id": 1001, "content": "bob original", "feedback": "bob existing feedback", "grade": null, "id": 502, "student_id": 22}, {"assignment_id": 2001, "content": "charlie original", "feedback": "charlie existing feedback", "grade": null, "id": 503, "student_id": 33}]
+.
+2 passed in 1.00s

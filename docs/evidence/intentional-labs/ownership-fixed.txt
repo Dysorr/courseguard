@@ -1,0 +1,15 @@
+FIXED IMPLEMENTATION
+Exercise: ownership
+Executed: 2026-11-15T19:43:08.689702+00:00
+Exit code: 0
+Tests: ["tests/authorization/test_objects.py::test_alice_cannot_read_other_or_missing_submissions[bob]", "tests/authorization/test_objects.py::test_alice_reads_her_own_submission"]
+Authentication and CSRF values are redacted; only synthetic records follow.
+
+LAB_REQUEST {"body": null, "headers": {"Cookie": "[REDACTED]", "X-CSRF-Token": "[REDACTED]"}, "method": "GET", "path": "/api/submissions/502"}
+LAB_RESPONSE {"body": {"detail": "Resource not found."}, "status": 404}
+LAB_DATABASE [{"assignment_id": 1001, "content": "alice original", "feedback": "alice existing feedback", "grade": null, "id": 501, "student_id": 11}, {"assignment_id": 1001, "content": "bob original", "feedback": "bob existing feedback", "grade": null, "id": 502, "student_id": 22}, {"assignment_id": 2001, "content": "charlie original", "feedback": "charlie existing feedback", "grade": null, "id": 503, "student_id": 33}]
+.LAB_REQUEST {"body": null, "headers": {"Cookie": "[REDACTED]"}, "method": "GET", "path": "/api/submissions/501"}
+LAB_RESPONSE {"body": {"assignment_id": 1001, "content": "alice original", "feedback": "alice existing feedback", "grade": null, "id": 501, "student_id": 11}, "status": 200}
+LAB_DATABASE [{"assignment_id": 1001, "content": "alice original", "feedback": "alice existing feedback", "grade": null, "id": 501, "student_id": 11}, {"assignment_id": 1001, "content": "bob original", "feedback": "bob existing feedback", "grade": null, "id": 502, "student_id": 22}, {"assignment_id": 2001, "content": "charlie original", "feedback": "charlie existing feedback", "grade": null, "id": 503, "student_id": 33}]
+.
+2 passed in 0.96s

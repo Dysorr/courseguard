@@ -1,0 +1,35 @@
+name: CourseGuard tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      COURSEGUARD_ENV: development
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.13.4'
+      - name: Install locked dependencies
+        run: uv sync --frozen
+      - name: Test isolated databases
+        run: uv run --frozen python -m pytest -q
+      - name: Verify README setup on a fresh database
+        run: uv run --frozen python -m scripts.local verify_setup
+      - name: Check source compiles
+        run: uv run --frozen python -m compileall -q app scripts tests
+      - name: Verify portable HTTP authorization and restart persistence
+        run: uv run --frozen python -m scripts.local verify_portable

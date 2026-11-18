@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "CourseGuard"
+description = "The web preview for the existing Python CourseGuard assignment portal. Uses the existing FastAPI/Jinja2 implementation and database, not a separate React interface."
+version = "1.0.0"
+id = "artifacts/courseguard-web"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25718
+
+[services.development]
+run = "python ../../scripts/run_service.py"
+
+[services.production.build]
+args = ["python", "-m", "compileall", "-q", "../../app", "../../scripts"]
+
+[services.production.run]
+args = ["python", "../../scripts/run_service.py"]
+
+[services.production.run.env]
+COURSEGUARD_ENV = "production"
+
+[services.production.health.startup]
+path = "/healthz"
+
+[services.env]
+PORT = "25718"
+BASE_PATH = "/"

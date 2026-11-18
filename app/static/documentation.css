@@ -1,0 +1,15 @@
+.document{max-width:100%;overflow:hidden;margin-top:28px}
+.document h1{font-size:27px;line-height:1.3;margin:0 0 24px}
+.document h2{font-size:21px;line-height:1.4;margin:32px 0 14px;padding-top:12px;border-top:1px solid #dbe6e8}
+.document h3,.document h4{font-size:17px;line-height:1.4;margin:24px 0 12px}
+.document p{font-size:14px;line-height:1.85;margin:12px 0;overflow-wrap:anywhere}
+.document a{color:#086e64;text-decoration:underline;text-underline-offset:3px}
+.document code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;background:#edf4f5;padding:2px 5px;border-radius:3px;overflow-wrap:anywhere}
+.document pre{overflow-x:auto;white-space:pre;background:#102f40;color:#e6f3f4;padding:20px;border-radius:8px;line-height:1.8;font-size:12px}
+.document pre code{background:none;color:inherit;padding:0}
+.table-scroll{overflow-x:auto;max-width:100%;margin:20px 0;border:1px solid #dbe6e8;border-radius:7px}
+.document table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;line-height:1.7}
+.document th{background:#edf4f5;color:#183c49;font-weight:650}
+.document th,.document td{padding:12px 14px;border-bottom:1px solid #dbe6e8;vertical-align:top;min-width:120px}
+.document tr:last-child td{border-bottom:none}
+@media(max-width:600px){.document h1{font-size:23px}.document p{font-size:13px}.document pre{padding:14px}.document th,.document td{padding:10px}}

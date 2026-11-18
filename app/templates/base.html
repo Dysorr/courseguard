@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CourseGuard is a university assignment portal for learning to test, implement, and verify API authorization.">
+  <title>{% block title %}CourseGuard · Development overview{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/forms.css').path }}">
+  {% block scripts %}{% endblock %}
+</head>
+{% set current = request.url.path if request is defined else '' %}
+{% macro nav(current, href, label, match=None) -%}
+{%- set active = (current == href) or (match and current.startswith(match)) -%}
+<a class="nav-link{% if active %} is-active{% endif %}" href="{{ href }}"{% if active %} aria-current="page"{% endif %}>{{ label }}</a>
+{%- endmacro %}
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><a class="brand" href="{{ url_for('home').path }}"><span class="mark" aria-hidden="true">C<span>G</span></span>CourseGuard</a><span class="environment"><span class="dot" aria-hidden="true"></span><span class="env-text">Development environment</span></span></header>
+  <div class="shell">
+    <aside>
+      <nav class="side-nav" aria-label="Workspace">
+        <p class="nav-label">WORKSPACE</p>
+        {{ nav(current, url_for('home').path, 'Overview') }}
+        {{ nav(current, '/portal', 'My workspace', '/portal') }}
+        {{ nav(current, '/login', 'Sign in') }}
+      </nav>
+      <nav class="side-nav" aria-label="Project resources">
+        <p class="nav-label resources">PROJECT RESOURCES</p>
+        {{ nav(current, url_for('documentation', slug='authorization-matrix').path, 'Authorization matrix') }}
+        {{ nav(current, '/documentation/authentication', 'Authentication & sessions') }}
+        {{ nav(current, url_for('documentation', slug='findings').path, 'Security findings') }}
+        {{ nav(current, url_for('documentation', slug='case-study').path, 'Case study') }}
+        <a class="nav-link" href="{{ url_for('health').path }}">Health endpoint <span class="nav-meta">JSON</span></a>
+      </nav>
+      <div class="aside-bottom"><span class="pill">MILESTONE 03</span><p>Authenticate identity.<br>Authorize each operation.</p><small>Python / FastAPI / SQLite</small></div>
+    </aside>
+    <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+  </div>
+  <footer><span>CourseGuard <span class="muted">/ Authorization engineering lab</span></span><span>Development data only · v0.3.0</span></footer>
+</body>
+</html>

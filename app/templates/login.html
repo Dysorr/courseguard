@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Sign in · CourseGuard{% endblock %}
+{% block content %}
+<div class="breadcrumb" aria-label="Breadcrumb"><a href="/">Workspace</a><span aria-hidden="true">/</span> <span aria-current="page" class="crumb-current">Sign in</span></div>
+<div class="login-layout">
+<div class="login-copy">
+<p class="eyebrow">AUTHENTICATION LAB · MILESTONE 03</p>
+<h1>Your identity.<br><em>Your access.</em></h1>
+<p class="intro lead">Sign in with your development account. Your course membership and role determine what you can see and do.</p>
+<ul class="login-facts"><li>Sessions are opaque, expiring, and revocable.</li><li>Every sign-in request carries a CSRF proof.</li><li>There is no public registration.</li></ul>
+<p class="intro"><a class="text-link plain" href="/documentation/authentication">How authentication and authorization work <span aria-hidden="true">→</span></a></p>
+</div>
+<section class="panel login-panel" aria-labelledby="login-title">
+  <h2 id="login-title">Sign in to CourseGuard</h2>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/auth/login" class="stack-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" maxlength="80" required autocapitalize="none" spellcheck="false">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" maxlength="1024" required>
+    <button class="button primary wide" type="submit">Sign in</button>
+  </form>
+  <p class="form-note">Development accounts are created only by the explicit seed command. There is no public registration.</p>
+</section>
+</div>
+{% endblock %}

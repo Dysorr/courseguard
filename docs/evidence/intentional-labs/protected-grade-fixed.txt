@@ -1,0 +1,15 @@
+FIXED IMPLEMENTATION
+Exercise: protected-grade
+Executed: 2026-11-15T19:43:24.032807+00:00
+Exit code: 0
+Tests: ["tests/authorization/test_properties.py::test_student_overposting_is_rejected_without_any_write[grade-100-edit]", "tests/authorization/test_properties.py::test_permitted_content_edit_changes_only_content"]
+Authentication and CSRF values are redacted; only synthetic records follow.
+
+LAB_REQUEST {"body": {"content": "Otherwise valid content", "grade": 100}, "headers": {"Cookie": "[REDACTED]", "X-CSRF-Token": "[REDACTED]"}, "method": "PATCH", "path": "/api/submissions/501"}
+LAB_RESPONSE {"body": {"detail": [{"loc": ["body", "grade"], "msg": "Extra inputs are not permitted", "type": "extra_forbidden"}]}, "status": 422}
+LAB_DATABASE [{"assignment_id": 1001, "content": "alice original", "feedback": "alice existing feedback", "grade": null, "id": 501, "student_id": 11}, {"assignment_id": 1001, "content": "bob original", "feedback": "bob existing feedback", "grade": null, "id": 502, "student_id": 22}, {"assignment_id": 2001, "content": "charlie original", "feedback": "charlie existing feedback", "grade": null, "id": 503, "student_id": 33}]
+.LAB_REQUEST {"body": {"content": "Legitimate revision"}, "headers": {"Cookie": "[REDACTED]", "X-CSRF-Token": "[REDACTED]"}, "method": "PATCH", "path": "/api/submissions/501"}
+LAB_RESPONSE {"body": {"assignment_id": 1001, "content": "Legitimate revision", "feedback": "alice existing feedback", "grade": null, "id": 501, "student_id": 11}, "status": 200}
+LAB_DATABASE [{"assignment_id": 1001, "content": "Legitimate revision", "feedback": "alice existing feedback", "grade": null, "id": 501, "student_id": 11}, {"assignment_id": 1001, "content": "bob original", "feedback": "bob existing feedback", "grade": null, "id": 502, "student_id": 22}, {"assignment_id": 2001, "content": "charlie original", "feedback": "charlie existing feedback", "grade": null, "id": 503, "student_id": 33}]
+.
+2 passed in 1.06s
