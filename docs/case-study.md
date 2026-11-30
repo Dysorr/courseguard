@@ -72,7 +72,7 @@ These are actual review findings, distinct from the three intentional defects.
 
 ## Honest scope and contribution
 
-This work used Replit Agent assistance for code, tests, review and writing.
+This work used AI assistance for code, tests, review and writing.
 No independent human verification is recorded; agent/browser automation
 must not be presented as human review. GitHub Actions is configured but
 has not executed on GitHub. There is no measured user adoption, production

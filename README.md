@@ -1,11 +1,11 @@
 # CourseGuard
 
-## Standalone quick start (no Replit required)
+## Standalone quick start
 
 Requires Python **3.12** and uv **0.13.4**. Install uv with
 `python -m pip install uv==0.13.4` (on Windows use `py -3.12 -m pip`).
 Run from the extracted `courseguard` directory. No Node, frontend build,
-PostgreSQL, Docker, cloud account or Replit secret is required.
+PostgreSQL, Docker or cloud account is required.
 
 Linux/macOS:
 ```sh
@@ -57,8 +57,7 @@ Do not run the development seed in production.
 
 See [export checklist](EXPORT_CHECKLIST.md) and
 [portability audit](docs/portability.md) for included files, migration details,
-executed checks and platform limitations. The Replit instructions later in
-this README are optional workspace instructions, not standalone requirements.
+executed checks and platform limitations.
 
 A standalone cybersecurity portfolio lab: a university assignment portal for
 testing, implementing, and verifying API authorization.
@@ -68,8 +67,9 @@ session authentication, course-scoped APIs, feedback, transactional auditing,
 and an API-backed student/instructor interface.
 Do not use real student data or treat this as a production learning platform.
 
-**Windows verification:** 235 tests passed in 60.13 seconds. Both local
-verification scripts passed, including restart persistence and database cleanup.
+**Windows verification:** the current suite passed 234 tests in 54.06 seconds
+after retiring one obsolete preview-configuration test. The live HTTP portability
+check passed, including authorization and restart persistence.
 See [validation](docs/validation.md) for the checks and environment.
 
 ## Architecture
@@ -131,25 +131,6 @@ pins the direct dependencies for pip users. `pyproject.toml` is the package mani
 CI exports and installs every locked dependency with hash verification; it
 uses Python 3.12.12 and uv 0.13.4 without a virtual environment.
 
-## Run on Replit
-
-Click **Run** to start `artifacts/courseguard-web: web`, the previewable web
-entry for the existing Python application. Its artifact-local
-launcher (`python ../../scripts/run_service.py`) changes to the repository
-root and runs the equivalent of:
-
-```sh
-python -m scripts.start
-```
-
-This command explicitly invokes the idempotent database initialization utility,
-then starts Uvicorn on `0.0.0.0` using `PORT` (default 8080).
-It never seeds automatically. The default database is `data/courseguard.db`.
-The navy, white, and teal Jinja2 status page is at `/`; JSON readiness at
-`/healthz`; the generated API contract at `/openapi.json`.
-External-CDN API explorers are disabled; use the raw OpenAPI JSON for the
-current authentication and protected-resource contract.
-
 ## Equivalent local setup
 
 Use Python 3.12 and your Python package manager:
@@ -160,9 +141,13 @@ python -m scripts.init_db
 COURSEGUARD_LOCAL_HTTP=true python -m scripts.start
 ```
 
+Startup initializes missing tables without seeding accounts. The default database
+is `data/courseguard.db`. The overview is at `/`, JSON readiness at `/healthz`,
+and the API contract at `/openapi.json`.
+
 Visit `http://localhost:8080` or `http://127.0.0.1:8080`. Local HTTP must be
 explicitly enabled; it is restricted to loopback hostnames and forbidden in
-production. Default startup (including Replit preview) uses Secure cookies
+production. Default startup uses Secure cookies
 for HTTPS. To choose a different port, export `PORT`
 before startup. For the fully recorded dependency graph, use the same
 lockfile export as CI, without a virtual environment:
@@ -183,8 +168,8 @@ defaults to 3600; `PORT` defaults to 8080. Do not enable
 ## Explicit development seed
 
 1. Initialize the database using `python -m scripts.init_db`.
-2. Set all five password variables listed in `.env.example` in Replit Secrets,
-   or export them in your local shell. Use distinct passwords of at least 12
+2. Set all five password variables listed in `.env.example` in your local
+   environment. Use distinct passwords of at least 12
    characters. Never paste passwords into source, documentation, or chat.
    `.env.example` is a variable reference only; `.env` files are not loaded automatically.
 3. Run:
@@ -353,13 +338,6 @@ the defensive tests.
 - `docs/`: intended authorization matrix, findings, and case study
 - `PROJECT_SPEC.md`: scope, decisions, milestone evidence
 
-The pre-existing pnpm libraries, component sandbox and React scaffold are
-unused starter infrastructure. CourseGuard itself is Python-only. Its web
-registration owns root routing and runs the Python launcher; it does not
-depend on React/Vite or the starter Express implementation at runtime.
-The historical API-only registration is not the visible application preview;
-its workflow is stopped to avoid running a second copy of the server.
-
 ## Important boundaries
 
 `create_all` initializes missing tables; the initialization utility additionally
@@ -388,7 +366,7 @@ counts. Allowlisted, synthetic, redacted lab evidence is intentionally public.
 
 ## AI assistance and verification provenance
 
-Replit Agent assisted with implementation, tests, review, debugging and these
+AI tools assisted with implementation, tests, review, debugging and these
 materials. Local automated/API checks, temporary-database setup checks,
 browser-assisted journeys and screenshot inspection are recorded in
 [validation](docs/validation.md). Those agent/tool checks must **not** be

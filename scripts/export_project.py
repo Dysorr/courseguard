@@ -7,8 +7,6 @@ FILES = [
     "README.md", "PROJECT_SPEC.md", "EXPORT_CHECKLIST.md", "THIRD_PARTY_NOTICES.md",
     ".env.example", ".gitignore", "pyproject.toml", "uv.lock", "requirements.txt",
     ".github/workflows/tests.yml",
-    # Historical registration kept solely for the existing preview regression.
-    "artifacts/courseguard-web/.replit-artifact/artifact.toml",
 ]
 
 

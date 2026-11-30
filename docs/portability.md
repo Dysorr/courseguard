@@ -3,7 +3,7 @@
 ## Actual dependencies
 
 - Identity: local Argon2 password hashes and hashed opaque sessions in SQLite.
-  No Replit Auth, identity headers or OAuth callback URLs are consumed.
+  No hosted identity service, identity headers or OAuth callback URLs are consumed.
 - Database: SQLite only, using SQLAlchemy and per-connection foreign keys.
   No hosted database or PostgreSQL-specific behavior. No replacement needed.
 - Storage: no upload/object-storage feature. Templates, scripts, styles and
@@ -11,16 +11,13 @@
 - Environment: app uses COURSEGUARD_ENV, COURSEGUARD_LOCAL_HTTP,
   COURSEGUARD_SESSION_SECONDS, COURSEGUARD_DATABASE_URL and PORT. Explicit
   seed uses five DEV_*_PASSWORD values. SESSION_SECRET is not consumed.
-- Network: same-origin root paths; no hardcoded Replit hostname or callback.
+- Network: same-origin root paths; no hardcoded hosting-provider hostname or callback.
   HTTPS Secure cookies remain the default. Explicit localhost HTTP binds
   loopback. Mount at root behind a trusted TLS proxy in deployment.
 - Runtime: Python manifests/lockfile are required. The workspace's unused
-  pnpm/React/Express starter packages, Vite/Replit plugins, mockup canvas,
+  pnpm/React/Express starter packages, frontend build plugins, mockup canvas,
   node_modules and workspace orchestration are not application dependencies
   and are excluded from the standalone distribution.
-- One historical web artifact TOML is retained because an existing regression
-  checks preview registration. It is inert outside Replit. No Replit package
-  or injected value is needed to read it or run the app.
 - `scripts.run_service` is an optional working-directory adapter. Portable
   startup is `python -m scripts.local start` from the repository directory.
 

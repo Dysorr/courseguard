@@ -8,7 +8,7 @@
 - [x] Findings, authorization matrix, validation, case study and demo script
 - [x] Windows and Linux/macOS commands in README
 - [x] Third-party attribution; no preexisting root LICENSE found
-- [x] No required Replit auth/database/storage integration to replace
+- [x] No required hosted auth/database/storage integration to replace
 - [x] Explicit portable environment loader; HTTPS cookie defaults preserved
 
 ## Commands
@@ -33,7 +33,7 @@ There is no frontend compilation: shipped assets are served directly.
   lacked hashes. The regenerated file installed successfully with
   `uv pip install --target <fresh-packages> --require-hashes -r requirements.txt`.
 - Tests ran with `python -S`, fresh PYTHONPATH, PYTHONNOUSERSITE=1, temporary HOME,
-  PATH and an explicit disposable SQLite URL only; no inherited Replit settings.
+  PATH and an explicit disposable SQLite URL only; no inherited hosted-workspace settings.
   **235 passed in 38.87s** in the extracted copy.
 - `python -S -m scripts.local verify_setup`: PASS fresh initialization, no implicit
   seeding, repeatable seed/hash preservation, all five logins/portals/logout.

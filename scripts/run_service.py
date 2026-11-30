@@ -1,4 +1,4 @@
-"""Artifact workflows start in their artifact directory, not the repo root."""
+"""Start the service from its repository root regardless of working directory."""
 
 import os
 from pathlib import Path

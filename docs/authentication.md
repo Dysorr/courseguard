@@ -60,7 +60,7 @@ Then open http://localhost:8080 (or 127.0.0.1). Cookie names drop __Host- and
 Secure only in this explicit mode; HttpOnly and SameSite remain enabled.
 This mode binds Uvicorn to 127.0.0.1, rejects requests to non-loopback
 hostnames, and refuses to start
-with COURSEGUARD_ENV=production. Do not use it for the HTTPS Replit preview.
+with COURSEGUARD_ENV=production. Do not use it for HTTPS deployments.
 Local HTTP is vulnerable to local-network interception; it is not a deployment mode.
 
 ## CSRF, including login and logout

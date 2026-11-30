@@ -16,7 +16,7 @@ requirements.txt, pyproject.toml, and uv.lock.
 - Explicit, repeatable initialization and transactional development seeding.
 - Alice/Bob in A, Charlie in B, instructors independently assigned to A/B.
 - Environment-provided passwords only; no committed passwords.
-- Replit Run, equivalent local commands, health endpoint, and status interface.
+- Local startup commands, health endpoint, and status interface.
 
 ## Implementation choices
 - Python runs directly in the existing generic service, replacing its unused
@@ -40,7 +40,7 @@ requirements.txt, pyproject.toml, and uv.lock.
 - `python -m compileall -q app scripts tests`: passed.
 - `uv lock --check`: passed; 27 resolved packages.
 - `git diff --check`: passed.
-- Replit managed workflow: started successfully with Uvicorn on port 8080.
+- Managed development workflow: started successfully with Uvicorn on port 8080.
 - Proxied `GET /healthz`: HTTP 200 with
   `{"status":"ok","database":"ready","milestone":1}`.
 - Desktop screenshot: status page rendered in navy, white, and teal,

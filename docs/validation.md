@@ -1,5 +1,14 @@
 # CourseGuard validation — 2026-11-15
 
+## Standalone configuration cleanup (2026-11-30)
+
+Removed obsolete hosted-preview registration and its configuration-only test.
+The application and all authorization checks remain intact. The current Windows
+run passed **234 tests in 54.06 seconds**. The real-HTTP portability check passed,
+including authorization, grading and persistence across server restart. The
+source export was rebuilt successfully without the retired preview metadata.
+Earlier counts below describe their historical versions.
+
 ## Windows portability verification (2026-11-18)
 
 The original export passed 232 tests and failed three documentation tests
