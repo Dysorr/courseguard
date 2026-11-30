@@ -1,5 +1,15 @@
 # PermitLab
 
+## Petra Modern interface
+
+A Jordan-inspired theme combines sandstone backgrounds, charcoal text, copper
+actions and emerald status indicators. Serif headings, arched brand details and
+subtle geometric trim extend across the overview, sign-in, student/instructor
+workspaces, documentation and application error pages. Fonts and styling are
+served locally, with responsive layouts and visible keyboard focus states.
+
+![PermitLab overview in the Petra Modern theme](docs/images/petra-overview.jpg)
+
 ## Updating an existing installation
 
 The project now uses `PERMITLAB_*` environment variables; update existing

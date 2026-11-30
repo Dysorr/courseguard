@@ -3,7 +3,7 @@
 ## Purpose and stack
 Build a university assignment portal and demonstrate how to test, implement,
 and verify API authorization. Use Python/FastAPI, SQLAlchemy/SQLite, Pydantic,
-pytest/HTTPX, and server-rendered Jinja2. Use navy, white, and teal.
+pytest/HTTPX, and server-rendered Jinja2. Use the Petra Modern theme: sandstone, charcoal, copper and emerald.
 Dependency versions and startup instructions are recorded in README.md,
 requirements.txt, pyproject.toml, and uv.lock.
 

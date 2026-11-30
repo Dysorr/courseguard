@@ -1,5 +1,16 @@
 # PermitLab validation — 2026-11-15
 
+## Petra Modern interface verification (2026-11-30)
+
+Updated shared styles, forms, documentation tables and navigation branding.
+The targeted interface, authentication and documentation regressions passed:
+**38 tests in 13.38 seconds**. Browser checks with synthetic accounts verified
+the overview, login, student and instructor workspaces, authorization matrix,
+and the application resource-not-found screen. At a 390px viewport, the login
+and documentation pages had no document-level horizontal overflow; wide
+navigation and tables scroll within their containers. The desktop viewport was
+restored after inspection. These are automated/browser checks, not human sign-off.
+
 ## PermitLab rename verification (2026-11-30)
 
 Updated application branding, project metadata, configuration variables,
