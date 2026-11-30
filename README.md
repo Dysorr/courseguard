@@ -1,5 +1,7 @@
 # PermitLab
 
+![PermitLab Petra Gateway logo](app/static/images/permitlab-petra-gateway.png)
+
 ## Petra Modern interface
 
 A Jordan-inspired theme combines sandstone backgrounds, charcoal text, copper

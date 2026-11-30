@@ -16,7 +16,7 @@
 {%- endmacro %}
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><a class="brand" href="{{ url_for('home').path }}"><span class="mark" aria-hidden="true">P<span>L</span></span>PermitLab</a><span class="environment"><span class="dot" aria-hidden="true"></span><span class="env-text">Development environment</span></span></header>
+  <header><a class="brand" href="{{ url_for('home').path }}" aria-label="PermitLab home"><img class="brand-logo" src="{{ url_for('static', path='/images/permitlab-petra-gateway.png').path }}" alt="PermitLab — Petra Gateway" width="2172" height="724"></a><span class="environment"><span class="dot" aria-hidden="true"></span><span class="env-text">Development environment</span></span></header>
   <div class="shell">
     <aside>
       <nav class="side-nav" aria-label="Workspace">
