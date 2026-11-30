@@ -1,4 +1,4 @@
-# CourseGuard project specification
+# PermitLab project specification
 
 ## Purpose and stack
 Build a university assignment portal and demonstrate how to test, implement,
@@ -264,10 +264,10 @@ The user's screenshot showed “Nothing to preview yet” despite healthy HTTP
 responses. The application had only API/design registrations, so the earlier
 stylesheet correction did not address that separate empty-state cause.
 
-Added a web-kind entry at `artifacts/courseguard-web`, presented at `/`, and
+Added a web-kind entry at `artifacts/permitlab-web`, presented at `/`, and
 configured its managed `web` service to run the existing Python launcher,
 not the generated React scaffold. The historical API-only registration moved
-off root and its workflow was stopped, leaving one active CourseGuard server.
+off root and its workflow was stopped, leaving one active PermitLab server.
 Application code, database contents and authorization behavior were unchanged.
 
 Verified the registry contains a web entry at root, the service starts cleanly,

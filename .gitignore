@@ -54,7 +54,7 @@ Thumbs.db
 .cache/
 .local/
 
-# CourseGuard / Python / local development data
+# PermitLab / Python / local development data
 __pycache__/
 *.py[cod]
 .pytest_cache/

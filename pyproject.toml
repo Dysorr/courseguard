@@ -1,5 +1,5 @@
 [project]
-name = "courseguard"
+name = "permitlab"
 version = "0.3.0"
 description = "University assignment portal and API authorization portfolio lab"
 requires-python = ">=3.12,<3.13"

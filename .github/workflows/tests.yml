@@ -1,4 +1,4 @@
-name: CourseGuard tests
+name: PermitLab tests
 on:
   push:
   pull_request:
@@ -14,7 +14,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     env:
-      COURSEGUARD_ENV: development
+      PERMITLAB_ENV: development
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -1,4 +1,4 @@
-# CourseGuard authorization rules
+# PermitLab authorization rules
 
 This contract was written before the protected application endpoints.
 Authentication establishes identity; authorization decides what that identity
@@ -98,7 +98,7 @@ proof for subsequent unsafe requests; send it as X-CSRF-Token or a form field
 named csrf_token. Merely sending cookies does not satisfy CSRF validation.
 Session cookies are HttpOnly, SameSite=Lax, host-only, and Secure by default.
 
-The JSON-enhanced portal also sends `X-CourseGuard-User` with its rendered
+The JSON-enhanced portal also sends `X-PermitLab-User` with its rendered
 page's user ID. If supplied on an unsafe protected request, it must match the
 authenticated session or the server returns 403 without mutation. This is a
 stale-page safeguard, never a source of identity or authority. Ordinary API

@@ -128,7 +128,7 @@ def test_audit_records_events_and_excludes_sensitive_data(lab):
     assert student.mutate("POST", f"/api/assignments/{assignment}/submissions",
                           json={"content": secret_content}).status_code == 409
     proof = student.csrf()
-    raw_token = student.client.cookies.get("__Host-courseguard_session")
+    raw_token = student.client.cookies.get("__Host-permitlab_session")
     assert student.request("PATCH", path, json={"content": secret_content},
                            headers={"X-Request-ID": "untrusted-private-identifier"}).status_code == 403
     with Session(app.state.engine) as db:

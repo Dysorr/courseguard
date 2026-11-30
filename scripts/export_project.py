@@ -18,11 +18,11 @@ def main():
                      and p.suffix not in {".pyc", ".db", ".log"})
     paths.extend((ROOT / "scripts").glob("*.py"))
     paths.extend(ROOT.glob("LICENSE*"))
-    output = ROOT / "generated-artifacts/courseguard-export.zip"
+    output = ROOT / "generated-artifacts/permitlab-export.zip"
     output.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(set(paths)):
-            archive.write(path, "courseguard/" + path.relative_to(ROOT).as_posix())
+            archive.write(path, "permitlab/" + path.relative_to(ROOT).as_posix())
     print(f"{output.relative_to(ROOT)}: {len(set(paths))} files")
 
 

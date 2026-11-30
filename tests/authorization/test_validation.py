@@ -9,10 +9,10 @@ from .support import denied
 def test_stale_page_cannot_submit_under_new_account(world, clients, alice, bob):
     api = clients(bob)
     denied(world, api, "POST", "/api/assignments/1002/submissions", 403,
-           headers={"X-CSRF-Token": api.proof, "X-CourseGuard-User": str(alice.id)},
+           headers={"X-CSRF-Token": api.proof, "X-PermitLab-User": str(alice.id)},
            json={"content": "Alice stale draft"})
     response = api.request("POST", "/api/assignments/1002/submissions",
-                           headers={"X-CSRF-Token": api.proof, "X-CourseGuard-User": str(bob.id)},
+                           headers={"X-CSRF-Token": api.proof, "X-PermitLab-User": str(bob.id)},
                            json={"content": "Bob legitimate draft"})
     assert response.status_code == 201
     assert response.json()["student_id"] == bob.id
@@ -21,8 +21,8 @@ def test_stale_page_cannot_submit_under_new_account(world, clients, alice, bob):
 @pytest.mark.matrix("AUTH-01", "AUTH-02")
 def test_missing_csrf_cookie_can_reauthenticate_and_revoke_old_session(world, clients, alice):
     api = clients(alice)
-    old = api.browser.client.cookies.get("__Host-courseguard_session")
-    api.browser.client.cookies.delete("__Host-courseguard_csrf")
+    old = api.browser.client.cookies.get("__Host-permitlab_session")
+    api.browser.client.cookies.delete("__Host-permitlab_csrf")
     assert api.request("GET", "/auth/csrf").status_code == 403
     page = api.request("GET", "/login")
     assert page.status_code == 200
@@ -30,7 +30,7 @@ def test_missing_csrf_cookie_can_reauthenticate_and_revoke_old_session(world, cl
     response = api.request("POST", "/auth/login", headers={"X-CSRF-Token": proof},
                            json={"username": alice.username, "password": alice.password})
     assert response.status_code == 200
-    assert api.browser.client.cookies.get("__Host-courseguard_session") != old
+    assert api.browser.client.cookies.get("__Host-permitlab_session") != old
     from app.models import AuthSession
     from app.security import digest
     from sqlalchemy.orm import Session

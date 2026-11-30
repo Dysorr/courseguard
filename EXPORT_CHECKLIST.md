@@ -1,4 +1,4 @@
-# CourseGuard export checklist
+# PermitLab export checklist
 
 - [x] Python backend, models and repeatable additive schema initializer
 - [x] Frontend templates, CSS, JavaScript, public findings and fixed-app test evidence
@@ -49,8 +49,8 @@ There is no frontend compilation: shipped assets are served directly.
 - This Linux validation describes the original export. See the Windows section
   below for the verified publication copy.
 
-Archive location: `generated-artifacts/courseguard-export.zip`.
-The archive starts with a `courseguard/` directory; extract it, enter that
+Archive location: `generated-artifacts/permitlab-export.zip`.
+The archive starts with a `permitlab/` directory; extract it, enter that
 directory and initialize a new Git repository. Generated output is ignored.
 
 ## Limitations

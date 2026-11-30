@@ -1,4 +1,4 @@
-# CourseGuard: three-minute demonstration script
+# PermitLab: three-minute demonstration script
 
 **Target duration: 3:00. These timings are a plan, not a measured rehearsal.**
 Demonstrate only synthetic records. Do not enable vulnerabilities in a server.
@@ -6,7 +6,7 @@ Demonstrate only synthetic records. Do not enable vulnerabilities in a server.
 ## Preparation, outside the three-minute window
 
 - Follow README setup/explicit seed on a **new, separate** local synthetic database
-  path using `COURSEGUARD_DATABASE_URL`.
+  path using `PERMITLAB_DATABASE_URL`.
   The seed is repeatable, not a reset. Do not delete an existing database.
 - Prepare Alice and Instructor A in separate browser profiles/API client
   sessions. Hide passwords, cookie/CSRF inspectors, raw headers, terminal
@@ -32,7 +32,7 @@ Demonstrate only synthetic records. Do not enable vulnerabilities in a server.
 
 **Show:** Alice's portal and an authenticated GET of her own submission, 200.
 
-**Say:** “CourseGuard is a synthetic assignment-portal authorization lab.
+**Say:** “PermitLab is a synthetic assignment-portal authorization lab.
 Alice is authenticated as a student. Her own submission is visible. The
 server checks ownership; the screen is not the security boundary. This seed
 grades Alice's work, so it is read-only.”

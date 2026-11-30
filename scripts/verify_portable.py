@@ -13,10 +13,10 @@ from scripts._verification import loopback_port, running_server
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix="courseguard-portable-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="permitlab-portable-") as temporary:
         env = dict(os.environ)
-        env.update(COURSEGUARD_DATABASE_URL=f"sqlite:///{Path(temporary) / 'test.db'}",
-                   COURSEGUARD_ENV="development", COURSEGUARD_LOCAL_HTTP="true")
+        env.update(PERMITLAB_DATABASE_URL=f"sqlite:///{Path(temporary) / 'test.db'}",
+                   PERMITLAB_ENV="development", PERMITLAB_LOCAL_HTTP="true")
         passwords = {name: secrets.token_urlsafe(32) for name in PASSWORD_KEYS}
         env.update({PASSWORD_KEYS[name]: password for name, password in passwords.items()})
         for module in ("init_db", "seed_dev"):

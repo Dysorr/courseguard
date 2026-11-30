@@ -18,12 +18,12 @@ def test_every_data_route_denies_inactive_sessions(world, clients, anonymous, st
         if state == "expired":
             world.now[0] += world.app.state.security.settings.session_seconds
         else:
-            token = api.browser.client.cookies.get("__Host-courseguard_session")
+            token = api.browser.client.cookies.get("__Host-permitlab_session")
             assert api.mutate("POST", "/auth/logout").status_code == 200
             with Session(world.engine) as db:
                 assert db.get(AuthSession, digest(token)).revoked_at == world.now[0]
             # Replay the actual revoked cookie and its formerly valid CSRF proof.
-            api.browser.client.cookies.set("__Host-courseguard_session", token)
+            api.browser.client.cookies.set("__Host-permitlab_session", token)
     response = denied(world, api, method, path, 401, **({"json": body} if body else {}))
     assert response.json() == {"detail": "Authentication required."}
 

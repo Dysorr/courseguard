@@ -16,7 +16,7 @@ def engine(tmp_path):
 
 @pytest.fixture
 def seeded(engine, monkeypatch):
-    monkeypatch.setenv("COURSEGUARD_ENV", "development")
+    monkeypatch.setenv("PERMITLAB_ENV", "development")
     for key in PASSWORD_KEYS.values():
         monkeypatch.setenv(key, secrets.token_urlsafe(24))
     seed(engine)

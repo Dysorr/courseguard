@@ -155,7 +155,7 @@
       renderAssignments(assignments, submissions, identity);
       renderSubmissions(submissions, identity);
       document.getElementById("portal-reauth").hidden = true;
-      announce("Workspace loaded from the CourseGuard API.");
+      announce("Workspace loaded from the PermitLab API.");
     } catch (error) {
       announce(error.message || "Could not load your workspace. Your drafts were kept.", true);
     } finally { loading = false; }
@@ -188,7 +188,7 @@
       await api(form.dataset.api, {
         method: form.dataset.method,
         headers: { "Content-Type": "application/json", "X-CSRF-Token": proof.csrf_token,
-          "X-CourseGuard-User": state.dataset.userId },
+          "X-PermitLab-User": state.dataset.userId },
         ...(payload !== undefined ? { body: JSON.stringify(payload) } : {})
       });
       drafts.delete(form);

@@ -15,10 +15,10 @@ class Base(DeclarativeBase):
 
 
 def build_engine(url: str | None = None):
-    url = url or os.getenv("COURSEGUARD_DATABASE_URL", f"sqlite:///{ROOT / 'data/courseguard.db'}")
+    url = url or os.getenv("PERMITLAB_DATABASE_URL", f"sqlite:///{ROOT / 'data/permitlab.db'}")
     parsed = make_url(url)
     if parsed.drivername != "sqlite":
-        raise ValueError("CourseGuard currently supports SQLite only.")
+        raise ValueError("PermitLab currently supports SQLite only.")
     if parsed.database and parsed.database != ":memory:":
         Path(parsed.database).parent.mkdir(parents=True, exist_ok=True)
     engine = create_engine(url, connect_args={"check_same_thread": False})

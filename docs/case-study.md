@@ -1,8 +1,8 @@
-# CourseGuard: authorization engineering in an assignment portal
+# PermitLab: authorization engineering in an assignment portal
 
 ## Purpose and access requirements
 
-CourseGuard is a synthetic-data cybersecurity portfolio lab, not a deployed
+PermitLab is a synthetic-data cybersecurity portfolio lab, not a deployed
 university platform. It separates proving identity from deciding what a
 signed-in person may do.
 

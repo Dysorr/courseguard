@@ -5,7 +5,7 @@ def main():
     engine = build_engine()
     try:
         initialize(engine)
-        print("CourseGuard database initialized. No development data was seeded.")
+        print("PermitLab database initialized. No development data was seeded.")
     finally:
         engine.dispose()
 

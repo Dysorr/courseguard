@@ -1,4 +1,4 @@
-# CourseGuard security audit events
+# PermitLab security audit events
 
 Audit records are stored in the local SQLite audit_events table. No public
 or student/instructor endpoint exposes the audit table. Database operators

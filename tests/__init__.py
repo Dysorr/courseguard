@@ -1,1 +1,1 @@
-"""CourseGuard regression and interface checks."""
+"""PermitLab regression and interface checks."""

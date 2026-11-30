@@ -66,8 +66,8 @@ def test_valid_login_hash_storage_and_cookie_flags(lab):
     assert response.json() == {"id": users["alice"], "username": "alice", "display_name": "Alice", "role": "student"}
     cookies = response.headers.get_list("set-cookie")
     assert all("HttpOnly" in value and "SameSite=lax" in value and "Secure" in value and "Path=/" in value for value in cookies)
-    token = browser.client.cookies.get("__Host-courseguard_session")
-    csrf = browser.client.cookies.get("__Host-courseguard_csrf")
+    token = browser.client.cookies.get("__Host-permitlab_session")
+    csrf = browser.client.cookies.get("__Host-permitlab_csrf")
     assert len(token) >= 43 and token not in response.text and csrf not in response.text
     with Session(app.state.engine) as db:
         row = db.get(AuthSession, digest(token))
@@ -82,7 +82,7 @@ def test_generic_invalid_login(lab, username, password):
     response = browser.login(username, password)
     assert response.status_code == 401
     assert response.json() == {"detail": "Invalid username or password."}
-    assert not browser.client.cookies.get("__Host-courseguard_session")
+    assert not browser.client.cookies.get("__Host-permitlab_session")
     assert browser.get("/api/me").status_code == 401
 
 
@@ -90,19 +90,19 @@ def test_expiry_and_logout_replay(lab):
     app, now, _, _, _ = lab
     browser = Browser(app)
     assert browser.login().status_code == 200
-    old_token = browser.client.cookies.get("__Host-courseguard_session")
+    old_token = browser.client.cookies.get("__Host-permitlab_session")
     now[0] += 3600
     assert browser.get("/api/me").status_code == 401
     assert browser.request("POST", "/auth/logout").status_code == 401
     # A new login rotates the expired opaque token.
     assert browser.login().status_code == 200
-    new_token = browser.client.cookies.get("__Host-courseguard_session")
+    new_token = browser.client.cookies.get("__Host-permitlab_session")
     assert old_token != new_token
     response = browser.mutate("POST", "/auth/logout")
     assert response.status_code == 200
     with Session(app.state.engine) as db:
         assert db.get(AuthSession, digest(new_token)).revoked_at == now[0]
-    browser.client.cookies.set("__Host-courseguard_session", new_token)
+    browser.client.cookies.set("__Host-permitlab_session", new_token)
     assert browser.get("/api/me").status_code == 401
 
 
@@ -135,7 +135,7 @@ def test_login_csrf_binding_expiry_and_replay(lab):
     assert response.status_code == 200
     with Session(app.state.engine) as db:
         assert db.get(LoginChallenge, digest(proof)) is None
-    browser.client.cookies.set("__Host-courseguard_preauth", proof)
+    browser.client.cookies.set("__Host-permitlab_preauth", proof)
     assert browser.request("POST", "/auth/login", json=credentials,
                            headers={"X-CSRF-Token": proof}).status_code == 403
 
@@ -273,7 +273,7 @@ def test_local_http_is_explicit_and_restricted(lab, monkeypatch):
     assert all("Secure" not in value for value in response.headers.get_list("set-cookie"))
     assert local.get("/api/me").status_code == 200
     assert Browser(local_app, origin="http://remote.test").get("/auth/csrf").status_code == 400
-    monkeypatch.setenv("COURSEGUARD_ENV", "production")
+    monkeypatch.setenv("PERMITLAB_ENV", "production")
     with pytest.raises(ValueError):
         Settings(local_http=True)
 
@@ -313,10 +313,10 @@ def test_browser_forms_login_edit_grade_denial_logout_and_replay(lab):
     assert "Saved through the form" in browser.get("/portal").text
     grade = f"/portal/submissions/{subs[users['bob']]}/grade"
     assert browser.request("POST", grade, data={"grade": "100", "csrf_token": proof}).status_code == 403
-    token = browser.client.cookies.get("__Host-courseguard_session")
+    token = browser.client.cookies.get("__Host-permitlab_session")
     assert browser.request("POST", "/auth/logout", data={"csrf_token": proof}).status_code == 303
     assert browser.get("/portal").status_code == 401
-    browser.client.cookies.set("__Host-courseguard_session", token)
+    browser.client.cookies.set("__Host-permitlab_session", token)
     assert browser.get("/api/me").status_code == 401
 
 
@@ -367,7 +367,7 @@ def test_browser_form_create_delete_and_instructor_grade(lab):
 
 def test_forged_session_login_mass_assignment_and_error_redaction(lab):
     browser = Browser(lab[0])
-    browser.client.cookies.set("__Host-courseguard_session", secrets.token_urlsafe(32))
+    browser.client.cookies.set("__Host-permitlab_session", secrets.token_urlsafe(32))
     assert browser.get("/api/me").status_code == 401
     proof = browser.csrf()
     credentials = {"username": "bob", "password": os.environ["DEV_BOB_PASSWORD"]}

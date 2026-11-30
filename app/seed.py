@@ -18,7 +18,7 @@ PASSWORD_KEYS = {
 
 
 def seed(engine):
-    if os.getenv("COURSEGUARD_ENV", "development") != "development":
+    if os.getenv("PERMITLAB_ENV", "development") != "development":
         raise ValueError("Development seeding is disabled outside development.")
     passwords = {name: os.getenv(key, "") for name, key in PASSWORD_KEYS.items()}
     missing = [key for name, key in PASSWORD_KEYS.items() if len(passwords[name]) < 12]

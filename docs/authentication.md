@@ -34,7 +34,7 @@ SHA-256 is appropriate for high-entropy tokens, not for human passwords.
 Raw session tokens never appear in JSON, URLs, database rows, or logs.
 
 Sessions expire absolutely after 3,600 seconds by default, without a sliding
-renewal. COURSEGUARD_SESSION_SECONDS may be set between 60 and 86,400.
+renewal. PERMITLAB_SESSION_SECONDS may be set between 60 and 86,400.
 The server checks expiry and revocation on every data request; browser cookie
 expiry alone is not the security boundary.
 Logout is POST-only and marks the session revoked before clearing its cookies.
@@ -45,7 +45,7 @@ into client cookies, so server-side role changes take effect on the next request
 
 ## Cookies, HTTPS, and explicit localhost HTTP
 
-Default session, CSRF, and pre-login cookies are host-only __Host-courseguard_*
+Default session, CSRF, and pre-login cookies are host-only __Host-permitlab_*
 cookies with Secure, HttpOnly, SameSite=Lax, Path=/, and Max-Age.
 The __Host- prefix forbids Domain attributes and insecure cookie injection.
 There is no dependence on a claimed X-Forwarded-Proto header to decide whether
@@ -54,13 +54,13 @@ HSTS is emitted in default HTTPS mode.
 
 For HTTP on your own machine ONLY, explicitly run:
 
-    COURSEGUARD_LOCAL_HTTP=true python -m scripts.start
+    PERMITLAB_LOCAL_HTTP=true python -m scripts.start
 
 Then open http://localhost:8080 (or 127.0.0.1). Cookie names drop __Host- and
 Secure only in this explicit mode; HttpOnly and SameSite remain enabled.
 This mode binds Uvicorn to 127.0.0.1, rejects requests to non-loopback
 hostnames, and refuses to start
-with COURSEGUARD_ENV=production. Do not use it for HTTPS deployments.
+with PERMITLAB_ENV=production. Do not use it for HTTPS deployments.
 Local HTTP is vulnerable to local-network interception; it is not a deployment mode.
 
 ## CSRF, including login and logout

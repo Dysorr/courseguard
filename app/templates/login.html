@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Sign in · CourseGuard{% endblock %}
+{% block title %}Sign in · PermitLab{% endblock %}
 {% block content %}
 <div class="breadcrumb" aria-label="Breadcrumb"><a href="/">Workspace</a><span aria-hidden="true">/</span> <span aria-current="page" class="crumb-current">Sign in</span></div>
 <div class="login-layout">
@@ -11,7 +11,7 @@
 <p class="intro"><a class="text-link plain" href="/documentation/authentication">How authentication and authorization work <span aria-hidden="true">→</span></a></p>
 </div>
 <section class="panel login-panel" aria-labelledby="login-title">
-  <h2 id="login-title">Sign in to CourseGuard</h2>
+  <h2 id="login-title">Sign in to PermitLab</h2>
   {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
   <form method="post" action="/auth/login" class="stack-form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

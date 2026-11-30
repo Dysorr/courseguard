@@ -1,1 +1,1 @@
-"""CourseGuard: an API authorization learning project."""
+"""PermitLab: an API authorization learning project."""

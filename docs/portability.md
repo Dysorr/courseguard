@@ -8,8 +8,8 @@
   No hosted database or PostgreSQL-specific behavior. No replacement needed.
 - Storage: no upload/object-storage feature. Templates, scripts, styles and
   public synthetic evidence are bundled. No required remote assets/fonts.
-- Environment: app uses COURSEGUARD_ENV, COURSEGUARD_LOCAL_HTTP,
-  COURSEGUARD_SESSION_SECONDS, COURSEGUARD_DATABASE_URL and PORT. Explicit
+- Environment: app uses PERMITLAB_ENV, PERMITLAB_LOCAL_HTTP,
+  PERMITLAB_SESSION_SECONDS, PERMITLAB_DATABASE_URL and PORT. Explicit
   seed uses five DEV_*_PASSWORD values. SESSION_SECRET is not consumed.
 - Network: same-origin root paths; no hardcoded hosting-provider hostname or callback.
   HTTPS Secure cookies remain the default. Explicit localhost HTTP binds
@@ -31,7 +31,7 @@ directory. Future destructive schema changes need a separately designed upgrade.
 The public ZIP contains no database and needs no user-data migration. If moving
 a private existing deployment, stop writes and all server processes, use SQLite's
 backup API to create a consistent private backup (not a live file/WAL-only copy),
-transfer it securely outside the public repository, set COURSEGUARD_DATABASE_URL,
+transfer it securely outside the public repository, set PERMITLAB_DATABASE_URL,
 and run init_db against a private staging copy first. Verify users, roles,
 enrollments, submission ownership, grading and audit history before switching.
 Never seed over private production data. Existing password hashes need no
@@ -59,10 +59,10 @@ directory rather than using the documented external-machine `uv sync`.
 Equivalent commands (use absolute temporary paths):
 
 ```sh
-uv pip install --target /tmp/courseguard-packages --require-hashes -r requirements.txt
-env -i PATH="$PATH" HOME=/tmp/courseguard-home \
-  PYTHONPATH=/tmp/courseguard-packages PYTHONNOUSERSITE=1 \
-  COURSEGUARD_DATABASE_URL=sqlite:////tmp/courseguard-bootstrap.db \
+uv pip install --target /tmp/permitlab-packages --require-hashes -r requirements.txt
+env -i PATH="$PATH" HOME=/tmp/permitlab-home \
+  PYTHONPATH=/tmp/permitlab-packages PYTHONNOUSERSITE=1 \
+  PERMITLAB_DATABASE_URL=sqlite:////tmp/permitlab-bootstrap.db \
   python -S -m pytest -q
 ```
 

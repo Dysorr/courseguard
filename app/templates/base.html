@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="CourseGuard is a university assignment portal for learning to test, implement, and verify API authorization.">
-  <title>{% block title %}CourseGuard · Development overview{% endblock %}</title>
+  <meta name="description" content="PermitLab is a university assignment portal for learning to test, implement, and verify API authorization.">
+  <title>{% block title %}PermitLab · Development overview{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', path='/style.css').path }}">
   <link rel="stylesheet" href="{{ url_for('static', path='/forms.css').path }}">
   {% block scripts %}{% endblock %}
@@ -16,7 +16,7 @@
 {%- endmacro %}
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><a class="brand" href="{{ url_for('home').path }}"><span class="mark" aria-hidden="true">C<span>G</span></span>CourseGuard</a><span class="environment"><span class="dot" aria-hidden="true"></span><span class="env-text">Development environment</span></span></header>
+  <header><a class="brand" href="{{ url_for('home').path }}"><span class="mark" aria-hidden="true">P<span>L</span></span>PermitLab</a><span class="environment"><span class="dot" aria-hidden="true"></span><span class="env-text">Development environment</span></span></header>
   <div class="shell">
     <aside>
       <nav class="side-nav" aria-label="Workspace">
@@ -37,6 +37,6 @@
     </aside>
     <main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
   </div>
-  <footer><span>CourseGuard <span class="muted">/ Authorization engineering lab</span></span><span>Development data only · v0.3.0</span></footer>
+  <footer><span>PermitLab <span class="muted">/ Authorization engineering lab</span></span><span>Development data only · v0.3.0</span></footer>
 </body>
 </html>

@@ -49,7 +49,7 @@ def create_app(engine=None, settings=None, clock=time.time):
             engine.dispose()
 
     application = FastAPI(
-        title="CourseGuard", version="0.3.0", lifespan=lifespan,
+        title="PermitLab", version="0.3.0", lifespan=lifespan,
         docs_url=None, redoc_url=None,
         description="Session authentication and server-enforced course/submission authorization.",
     )
@@ -83,7 +83,7 @@ def create_app(engine=None, settings=None, clock=time.time):
             if protected and request.state.identity is None:
                 raise HTTPException(401, "Authentication required.")
             if protected and request.method not in {"GET", "HEAD", "OPTIONS"}:
-                page_user = request.headers.get("x-courseguard-user")
+                page_user = request.headers.get("x-permitlab-user")
                 if page_user is not None and page_user != str(request.state.identity.id):
                     raise HTTPException(403, "Signed-in account changed. Reload before submitting.")
                 token = request.headers.get("x-csrf-token")

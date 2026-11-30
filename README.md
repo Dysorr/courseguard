@@ -1,10 +1,20 @@
-# CourseGuard
+# PermitLab
+
+## Updating an existing installation
+
+The project now uses `PERMITLAB_*` environment variables; update existing
+deployment settings and private `.env` files to match `.env.example`.
+The default database filename is `data/permitlab.db`. To preserve an existing
+database, set `PERMITLAB_DATABASE_URL` to its current path before starting;
+the rename does not move or delete database files. Cookie names have changed,
+so users must sign in again. API clients using the stale-page identity guard
+must send `X-PermitLab-User`.
 
 ## Standalone quick start
 
 Requires Python **3.12** and uv **0.13.4**. Install uv with
 `python -m pip install uv==0.13.4` (on Windows use `py -3.12 -m pip`).
-Run from the extracted `courseguard` directory. No Node, frontend build,
+Run from the extracted `permitlab` directory. No Node, frontend build,
 PostgreSQL, Docker or cloud account is required.
 
 Linux/macOS:
@@ -27,7 +37,7 @@ uv run --frozen python -m scripts.local seed_dev
 uv run --frozen python -m scripts.local start
 ```
 
-In `.env`, set `COURSEGUARD_LOCAL_HTTP=true` **only** for local HTTP and
+In `.env`, set `PERMITLAB_LOCAL_HTTP=true` **only** for local HTTP and
 choose separate synthetic passwords of at least 12 characters for all five
 `DEV_*_PASSWORD` entries. Open `http://127.0.0.1:8080`. Usernames are
 `alice`, `bob`, `charlie`, `instructor_a`, `instructor_b`.
@@ -39,7 +49,7 @@ a new one for the same assignment.
 The loader accepts plain `KEY=value`, not shell expressions or quoted values.
 It loads `.env` only when explicitly using `scripts.local`; exported environment
 variables take precedence. Keep `.env` private. The database defaults to
-`data/courseguard.db`; optional `COURSEGUARD_DATABASE_URL` supports SQLite only.
+`data/permitlab.db`; optional `PERMITLAB_DATABASE_URL` supports SQLite only.
 Templates, CSS and JavaScript are included and served directly, without a build.
 
 Tests (same commands on both platforms):
@@ -49,8 +59,8 @@ uv run --frozen python -m scripts.local verify_setup
 uv run --frozen python -m scripts.local verify_portable
 ```
 
-For HTTPS hosting use `COURSEGUARD_LOCAL_HTTP=false`,
-`COURSEGUARD_ENV=production`, a persistent SQLite directory and a trusted
+For HTTPS hosting use `PERMITLAB_LOCAL_HTTP=false`,
+`PERMITLAB_ENV=production`, a persistent SQLite directory and a trusted
 TLS reverse proxy forwarding to the configured `PORT`. Never use localhost
 HTTP mode in production. The app is mounted at `/`, not a subpath.
 Do not run the development seed in production.
@@ -67,9 +77,9 @@ session authentication, course-scoped APIs, feedback, transactional auditing,
 and an API-backed student/instructor interface.
 Do not use real student data or treat this as a production learning platform.
 
-**Windows verification:** the current suite passed 234 tests in 54.06 seconds
-after retiring one obsolete preview-configuration test. The live HTTP portability
-check passed, including authorization and restart persistence.
+**Windows verification:** the renamed project passed 234 tests in 62.21 seconds.
+Both live HTTP setup and portability checks passed, including authorization
+and restart persistence.
 See [validation](docs/validation.md) for the checks and environment.
 
 ## Architecture
@@ -95,7 +105,7 @@ SQLite: users, hashed sessions, courses, memberships, assignments, submissions
 
 Failed authorization/conflict audit events are committed separately after
 resource rollback. Argon2id verifies passwords; raw session tokens are not
-stored. There is no React, Express or PostgreSQL dependency in CourseGuard.
+stored. There is no React, Express or PostgreSQL dependency in PermitLab.
 
 ## Roles and authorization summary
 
@@ -138,11 +148,11 @@ Use Python 3.12 and your Python package manager:
 ```sh
 python -m pip install -r requirements.txt
 python -m scripts.init_db
-COURSEGUARD_LOCAL_HTTP=true python -m scripts.start
+PERMITLAB_LOCAL_HTTP=true python -m scripts.start
 ```
 
 Startup initializes missing tables without seeding accounts. The default database
-is `data/courseguard.db`. The overview is at `/`, JSON readiness at `/healthz`,
+is `data/permitlab.db`. The overview is at `/`, JSON readiness at `/healthz`,
 and the API contract at `/openapi.json`.
 
 Visit `http://localhost:8080` or `http://127.0.0.1:8080`. Local HTTP must be
@@ -154,16 +164,16 @@ lockfile export as CI, without a virtual environment:
 
 ```sh
 uv export --frozen --no-dev --no-emit-project --format requirements-txt \
-  --output-file /tmp/courseguard-requirements.txt
-uv pip install --system --require-hashes -r /tmp/courseguard-requirements.txt
-COURSEGUARD_LOCAL_HTTP=true python -m scripts.start
+  --output-file /tmp/permitlab-requirements.txt
+uv pip install --system --require-hashes -r /tmp/permitlab-requirements.txt
+PERMITLAB_LOCAL_HTTP=true python -m scripts.start
 ```
 
 Configuration is explicit; `.env.example` is a reference, not an auto-loaded
-file. `COURSEGUARD_DATABASE_URL` optionally selects a separate SQLite file;
-`COURSEGUARD_ENV` defaults to development; `COURSEGUARD_SESSION_SECONDS`
+file. `PERMITLAB_DATABASE_URL` optionally selects a separate SQLite file;
+`PERMITLAB_ENV` defaults to development; `PERMITLAB_SESSION_SECONDS`
 defaults to 3600; `PORT` defaults to 8080. Do not enable
-`COURSEGUARD_LOCAL_HTTP` for an HTTPS deployment.
+`PERMITLAB_LOCAL_HTTP` for an HTTPS deployment.
 
 ## Explicit development seed
 
@@ -178,7 +188,7 @@ defaults to 3600; `PORT` defaults to 8080. Do not enable
 python -m scripts.seed_dev
 ```
 
-Seeding is permitted only with `COURSEGUARD_ENV=development` (the local
+Seeding is permitted only with `PERMITLAB_ENV=development` (the local
 default). Missing/short passwords cause a nonzero exit before any writes.
 The command expects initialized tables and is transactional. Reruns preserve
 existing records, password hashes, submission text, and grades; it is not a
@@ -268,7 +278,7 @@ transaction guarantees, request IDs, excluded data, and operational limits.
 ## Schema upgrades and audit storage
 
 `python -m scripts.init_db` now adds the nullable feedback column to existing
-CourseGuard SQLite submissions without deleting data, and creates the audit
+PermitLab SQLite submissions without deleting data, and creates the audit
 table if needed. Repeated runs are safe. This is a narrowly scoped additive
 upgrade, not a general-purpose migration framework.
 

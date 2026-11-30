@@ -1,4 +1,14 @@
-# CourseGuard validation — 2026-11-15
+# PermitLab validation — 2026-11-15
+
+## PermitLab rename verification (2026-11-30)
+
+Updated application branding, project metadata, configuration variables,
+cookie names, the stale-page identity header, documentation and exports.
+The Windows suite passed **234 tests in 62.21 seconds**. Both real-HTTP setup
+and portability checks passed with the new names, including all five logins,
+authorization boundaries, logout and persistence after restart. The lockfile
+check passed. The rebuilt source archive contains only current project names.
+Existing-installation configuration steps are documented in the README.
 
 ## Standalone configuration cleanup (2026-11-30)
 
@@ -104,7 +114,7 @@ authorization is independently enforced for each resource/action.
 1. **Cross-account stale draft:** the enhanced portal fetched a fresh CSRF
    proof but could send a previous account's draft after another account logged
    in. Browser mutations now include the rendered page's user ID in
-   `X-CourseGuard-User`; the server rejects a mismatch with 403 before writing.
+   `X-PermitLab-User`; the server rejects a mismatch with 403 before writing.
    This optional guard never establishes identity or grants access.
    `test_stale_page_cannot_submit_under_new_account` verifies complete database
    invariance for Bob attempting to submit Alice's stale draft, then verifies
@@ -158,7 +168,7 @@ git diff --check
 
 `scripts.verify_setup` invokes the documented `scripts.init_db`,
 `scripts.seed_dev`, and `scripts.start` commands as subprocesses. It overrides
-`COURSEGUARD_DATABASE_URL` to a new temporary file, generates five synthetic
+`PERMITLAB_DATABASE_URL` to a new temporary file, generates five synthetic
 passwords only in memory, and explicitly enables loopback-only HTTP. It checks
 an empty users table before seeding, preserves all user/hash rows on a second
 seed, verifies 5 users / 2 courses / 2 assignments / 3 submissions, and starts

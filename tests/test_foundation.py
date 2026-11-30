@@ -66,7 +66,7 @@ def test_missing_passwords_leave_no_records(engine, monkeypatch):
 
 
 def test_seed_refuses_production(engine, monkeypatch):
-    monkeypatch.setenv("COURSEGUARD_ENV", "production")
+    monkeypatch.setenv("PERMITLAB_ENV", "production")
     with pytest.raises(ValueError, match="disabled"):
         seed(engine)
     assert counts(engine) == [0] * 6
@@ -171,8 +171,8 @@ def test_explicit_commands_are_repeatable(tmp_path):
 
     env = dict(os.environ)
     url = f"sqlite:///{tmp_path / 'commands.db'}"
-    env["COURSEGUARD_DATABASE_URL"] = url
-    env["COURSEGUARD_ENV"] = "development"
+    env["PERMITLAB_DATABASE_URL"] = url
+    env["PERMITLAB_ENV"] = "development"
     for key in PASSWORD_KEYS.values():
         env[key] = secrets.token_urlsafe(24)
     for module in ["scripts.init_db", "scripts.init_db", "scripts.seed_dev", "scripts.seed_dev"]:

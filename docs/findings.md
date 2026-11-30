@@ -1,6 +1,6 @@
 # Authorization findings and controls
 
-CourseGuard models three access-control risks in a university assignment
+PermitLab models three access-control risks in a university assignment
 portal. Its regression suite exercises the application through its API
 using synthetic students, instructors, courses, and submissions.
 

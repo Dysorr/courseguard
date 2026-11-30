@@ -1,4 +1,4 @@
-# CourseGuard API reference
+# PermitLab API reference
 
 All application data routes require a valid session. Mutations additionally
 require X-CSRF-Token; login/logout and cookie details are in authentication.md.

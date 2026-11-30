@@ -1,6 +1,6 @@
 # Third-party notices
 
-CourseGuard uses Python packages recorded exactly in uv.lock. Their licenses
+PermitLab uses Python packages recorded exactly in uv.lock. Their licenses
 and copyright notices are provided by their installed distributions; dependencies
 are not vendored into this source archive. Preserve those notices when bundling
 dependencies into a binary or redistributing installed packages.

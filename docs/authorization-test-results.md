@@ -1,4 +1,4 @@
-# CourseGuard authorization test results
+# PermitLab authorization test results
 
 This document records the 151-case authorization-suite baseline. The subsequent
 contract review added three matrix-mapped tests in `test_validation.py`;
@@ -77,7 +77,7 @@ handling without needing a public server or TLS certificate.
   written to disk/environment. Only immutable Argon2 hashes/credentials are
   cached across tests to avoid repeatedly hashing fixture passwords.
 - Clients are closed and engines disposed during fixture teardown. No test
-  touches `data/courseguard.db`, requires seeded live users, or leaves live
+  touches `data/permitlab.db`, requires seeded live users, or leaves live
   records behind.
 
 | Fixture | Role | Membership | Initial submission |

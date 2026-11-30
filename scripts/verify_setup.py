@@ -17,18 +17,18 @@ from scripts._verification import loopback_port, running_server
 
 
 def main():
-    with tempfile.TemporaryDirectory(prefix="courseguard-setup-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="permitlab-setup-") as temporary:
         env = dict(os.environ)
         database = Path(temporary) / "clean.db"
-        env.update(COURSEGUARD_DATABASE_URL=f"sqlite:///{database}",
-                   COURSEGUARD_ENV="development", COURSEGUARD_LOCAL_HTTP="true")
+        env.update(PERMITLAB_DATABASE_URL=f"sqlite:///{database}",
+                   PERMITLAB_ENV="development", PERMITLAB_LOCAL_HTTP="true")
         passwords = {name: secrets.token_urlsafe(32) for name in PASSWORD_KEYS}
         env.update({PASSWORD_KEYS[name]: value for name, value in passwords.items()})
         def run(module):
             subprocess.run([sys.executable, "-m", module], cwd=ROOT, env=env,
                            check=True, stdout=subprocess.DEVNULL)
         run("scripts.init_db")
-        engine = create_engine(env["COURSEGUARD_DATABASE_URL"], poolclass=NullPool)
+        engine = create_engine(env["PERMITLAB_DATABASE_URL"], poolclass=NullPool)
         with engine.connect() as db:
             assert db.scalar(text("SELECT count(*) FROM users")) == 0
         run("scripts.seed_dev")
